@@ -37,6 +37,16 @@ The dedicated KMS key
 For this reason, it is currently not possible to destroy the entire Terraform module.
 To remove most resources and minimize cost, set `create_vpc_and_gke = false`
 
+## Outpost workload identity
+
+Use `workload_identity_namespace = "inhost"` with the standard GKE Outpost
+Kustomize overlays. The setting must match the namespace of the `relyance`
+Kubernetes service account that runs the Outpost workloads.
+
+The module defaults to `sierra` for existing installations. If you move an
+existing workload to another namespace, review the storage IAM changes in
+your Terraform plan and coordinate the change with the workload rollout.
+
 ## GKE Control Plane Access: Public vs Private Endpoints
 
 This module provisions a **private GKE Autopilot cluster**. GKE offers two modes of accessing the Kubernetes control plane:
@@ -112,6 +122,8 @@ module "inhost" {
   project_id = "your-project-id"
   region     = "us-central1"
 
+  workload_identity_namespace = "inhost"
+
   # These shouldn't overlap with any resources you need to scan (via peering, NCC, VPN, etc.)
   subnet_cidr   = "10.70.0.0/20"
   pods_cidr     = "10.71.0.0/20"
@@ -149,6 +161,8 @@ module "inhost" {
 
   project_id = "your-project-id"
   region     = "us-central1"
+
+  workload_identity_namespace = "inhost"
 
   # Use an existing GKE cluster
   create_vpc_and_gke    = false
@@ -231,6 +245,7 @@ output "inhost" {
 | <a name="input_services_cidr"></a> [services\_cidr](#input\_services\_cidr) | CIDR block used for GKE Services (ClusterIP ranges) | `string` | `""` | no |
 | <a name="input_subnet_cidr"></a> [subnet\_cidr](#input\_subnet\_cidr) | CIDR block for the primary subnet used for GKE nodes | `string` | `""` | no |
 | <a name="input_work_bucket_expiration_days"></a> [work\_bucket\_expiration\_days](#input\_work\_bucket\_expiration\_days) | Number of days before objects in work bucket expire | `number` | `7` | no |
+| <a name="input_workload_identity_namespace"></a> [workload\_identity\_namespace](#input\_workload\_identity\_namespace) | Namespace of the relyance Kubernetes service account used by Outpost. | `string` | `"sierra"` | no |
 
 ## Outputs
 

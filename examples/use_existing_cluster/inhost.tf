@@ -12,6 +12,8 @@ module "inhost" {
   project_id = "your-project-id"
   region     = "us-central1"
 
+  workload_identity_namespace = "inhost"
+
   # Use an existing GKE cluster
   create_vpc_and_gke    = false
   existing_gke_name     = "your-cluster-name"

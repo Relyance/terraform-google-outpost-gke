@@ -39,6 +39,18 @@ variable "subnet_cidr" {
 }
 
 # GKE
+variable "workload_identity_namespace" {
+  description = "Namespace of the relyance Kubernetes service account used by Outpost."
+  type        = string
+  default     = "sierra"
+  nullable    = false
+
+  validation {
+    condition     = can(regex("^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$", var.workload_identity_namespace))
+    error_message = "workload_identity_namespace must be a valid Kubernetes namespace of 1 to 63 characters."
+  }
+}
+
 variable "master_ipv4_cidr_block" {
   description = "The /28 CIDR block to use for the GKE master's private VPC connection (e.g., 172.16.0.0/28)."
   type        = string

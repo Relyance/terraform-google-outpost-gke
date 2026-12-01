@@ -12,6 +12,8 @@ module "inhost" {
   project_id = "your-project-id"
   region     = "us-central1"
 
+  workload_identity_namespace = "inhost"
+
   # These shouldn't overlap with any resources you need to scan (via peering, NCC, VPN, etc.)
   subnet_cidr   = "10.70.0.0/20"
   pods_cidr     = "10.71.0.0/20"

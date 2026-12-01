@@ -1,9 +1,8 @@
 locals {
   bucket_prefix = var.gcs_bucket_suffix != null ? var.gcs_bucket_suffix : "${var.base_name}-${data.google_project.current.number}"
 
-  ksa_namespace = "sierra" # While InHost is public name, "sierra" still used internally as namespace
   ksa_name      = "relyance"
-  ksa_principal = "principal://iam.googleapis.com/projects/${data.google_project.current.number}/locations/global/workloadIdentityPools/${var.project_id}.svc.id.goog/subject/ns/${local.ksa_namespace}/sa/${local.ksa_name}"
+  ksa_principal = "principal://iam.googleapis.com/projects/${data.google_project.current.number}/locations/global/workloadIdentityPools/${var.project_id}.svc.id.goog/subject/ns/${var.workload_identity_namespace}/sa/${local.ksa_name}"
 
   bucket_names = var.code_analysis_enabled ? ["findings", "work", "sci"] : ["findings", "work"]
 
